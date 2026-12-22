@@ -44,12 +44,14 @@ export default async function VersePage({ params }: P) {
       <main className="sheet">
         <Crumbs items={[{ name: "The Internet Bible", href: "/" }, { name: book.title, href: `/${book.slug}` }, { name: `Chapter ${ch}`, href: `/${book.slug}/${ch}` }, { name: `Verse ${v}` }]} />
         <h1>{ref}</h1>
+        {verse.seq <= 100 && <p className="center"><span className="seal">Founding Verse</span></p>}
         <blockquote className="contested">{verse.body}</blockquote>
         <p className="lede">A verse written by the internet. A community-created parody, not an authentic religious text.</p>
         <p style={{ textAlign: "center" }}>
           <a href={`/read?v=${book.slug}-${ch}-${v}`}>Read it in the book</a> · <a href={`/${book.slug}/${ch}`}>Whole chapter</a>
         </p>
         <VerseActions path={path} reference={ref} body={verse.body} embedId={verse.id} />
+        <p className="center"><a className="btn primary" href="/read?end&write=1">Answer this with your own verse</a></p>
         <section aria-label="Save as an image" style={{ margin: "22px 0 4px" }}>
           <p className="lede" style={{ margin: "0 0 8px" }}>Save this verse as an image</p>
           {STYLES.map((st) => (

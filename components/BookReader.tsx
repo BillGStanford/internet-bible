@@ -84,6 +84,11 @@ export function BookReader({ initialVerses, initialProgress, initialAnchor, book
   const [live, setLive] = useState<boolean | null>(null);
   const [turn, setTurn] = useState<"fwd" | "back" | null>(null);
   const [writeOpen, setWriteOpen] = useState(false);
+  // "/read?end&write=1" goes straight to the writing desk.
+  useEffect(() => {
+    const open = initialProgress.edition_status !== "frozen" && initialProgress.published < initialProgress.target_verses;
+    if (open && new URLSearchParams(window.location.search).has("write")) setWriteOpen(true);
+  }, [initialProgress]);
   const [challenge, setChallenge] = useState<{ id: string; reference: string } | null>(null);
   const [stats, setStats] = useState<VerseStats>(initialStats);
   const [panel, setPanel] = useState<{ verse: BookVerse; view: "main" | "gif" } | null>(null);
@@ -344,7 +349,7 @@ export function BookReader({ initialVerses, initialProgress, initialAnchor, book
       <ChallengeDialog verse={challenge} onClose={() => setChallenge(null)} />
       <VersePanel verse={panel ? { id: panel.verse.id, reference: `${panel.verse.book.title} ${panel.verse.chapter_no}:${panel.verse.verse_no}`, body: panel.verse.body } : null}
         startView={panel?.view ?? "main"} gifsEnabled={gifsEnabled} providerName={gifProviderName} onClose={() => setPanel(null)} onChanged={() => void refreshStats()} onChallenge={setChallenge} />
-      <WriteDialog open={writeOpen} onClose={() => setWriteOpen(false)} maxLength={progress.max_length}
+      <WriteDialog target={progress.target_verses} open={writeOpen} onClose={() => setWriteOpen(false)} maxLength={progress.max_length}
         nextReference="" onPublished={onPublished} serverClock={clock} setServerClock={setClock} remainingLabel={remainingLabel} />
     </>
   );
