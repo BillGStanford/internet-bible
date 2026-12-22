@@ -3,6 +3,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { getBookList } from "@/lib/content";
 import { getBookText, getProgress } from "@/lib/book";
 import { getDaily } from "@/lib/daily";
+import { promptFor } from "@/lib/prompts";
+import { LiveRefresh } from "@/components/LiveRefresh";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -14,27 +16,40 @@ export default async function Home() {
   const pct = Math.min(100, (progress.published / Math.max(1, progress.target_verses)) * 100);
   const left = Math.max(0, progress.target_verses - progress.published);
   const newest = latest[0];
+  const open = progress.edition_status !== "frozen" && left > 0;
+  const n = (x: number) => x.toLocaleString("en-US");
 
   return (
     <>
       <SiteHeader />
       <main className="home">
         <section className="hero">
-          <h1>One book.<br />Written by the whole internet.</h1>
-          <p>Add one verse. No account. It gets a permanent reference in the book.</p>
-          <p className="cta">
-            <a className="btn primary" href="/read?end">Write the next verse</a>
-            <a className="btn ghost" href="/read">Open the book</a>
-          </p>
+          <LiveRefresh />
+          {open ? (
+            <>
+              <h1>{n(progress.target_verses)} verses.<br />Then the book closes.</h1>
+              <p>The internet is writing one book. Add your verse, with no account, and it gets a permanent number.</p>
+              <p className="remaining"><strong>{n(left)}</strong> {left === 1 ? "verse" : "verses"} left in the first edition</p>
+              <p className="prompt"><small>Today&apos;s prompt</small>{promptFor()}</p>
+              <p className="cta">
+                <a className="btn primary" href="/read?end&write=1">Claim verse #{n(progress.last_seq + 1)}</a>
+                <a className="btn ghost" href="/read">Read it first</a>
+              </p>
+              {progress.published < 100 && <p className="founders">The first 100 verses are marked as Founding Verses.</p>}
+            </>
+          ) : (
+            <>
+              <h1>The first book is full.</h1>
+              <p>{n(progress.published)} verses, written by the internet.</p>
+              <p className="cta"><a className="btn primary" href="/read">Read the book</a></p>
+            </>
+          )}
           {newest && (
-            <a className="openbook" href="/read?end" aria-label="Open the book at the latest verse">
+            <a className="openbook" href="/read?end" aria-label="Open the book at the latest verse" key={newest.id}>
               <span className="leafpage"><small>{newest.book.title} {newest.chapter_no}:{newest.verse_no}</small>{newest.body}</span>
               <span className="leafpage blank"><small>The next verse</small>is yours.</span>
             </a>
           )}
-          <p className="count">
-            <strong>{progress.published.toLocaleString("en-US")}</strong> verses written · <strong>{left.toLocaleString("en-US")}</strong> spots left in the first edition
-          </p>
           <div className="meter" role="progressbar" aria-label="First edition progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}><i style={{ width: `${pct}%` }} /></div>
         </section>
 

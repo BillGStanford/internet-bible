@@ -1,6 +1,8 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { PencilTextarea } from "./PencilTextarea";
+import { promptFor } from "@/lib/prompts";
 import { VerseActions } from "./VerseActions";
 
 export type Published = { reference: string; page_no: number };
@@ -9,6 +11,7 @@ type Props = {
   open: boolean;
   onClose: () => void;
   maxLength: number;
+  target: number;
   nextReference: string;
   onPublished: (v: Published | null) => void;
   serverClock: { nextEligibleMs: number | null; offsetMs: number };
@@ -20,13 +23,13 @@ function newKey(): string {
   return typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `k${Date.now()}${Math.random().toString(36).slice(2)}`;
 }
 
-export function WriteDialog({ open, onClose, maxLength, nextReference, onPublished, setServerClock, remainingLabel }: Props) {
+export function WriteDialog({ open, onClose, maxLength, target, nextReference, onPublished, setServerClock, remainingLabel }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ kind: "error" | "ok"; text: string } | null>(null);
   const keyRef = useRef(newKey());
-  const [mine, setMine] = useState<{ path: string; reference: string } | null>(null);
+  const [mine, setMine] = useState<{ id: string; seq: number; path: string; reference: string } | null>(null);
 
   useEffect(() => {
     const d = ref.current;
@@ -55,7 +58,7 @@ export function WriteDialog({ open, onClose, maxLength, nextReference, onPublish
         setText("");
         if (data.verse) {
           setMsg({ kind: "ok", text: `Published as ${data.verse.reference}.` });
-          setMine({ path: `/${data.verse.book_slug}/${data.verse.chapter}/${data.verse.verse}`, reference: data.verse.reference });
+          setMine({ id: data.verse.id, seq: data.verse.seq, path: `/${data.verse.book_slug}/${data.verse.chapter}/${data.verse.verse}`, reference: data.verse.reference });
           onPublished({ reference: data.verse.reference, page_no: data.verse.page_no });
         } else {
           setMsg({ kind: "ok", text: "Thank you. Your verse is waiting for a moderator and will receive its reference once published." });
@@ -79,8 +82,9 @@ export function WriteDialog({ open, onClose, maxLength, nextReference, onPublish
       <form onSubmit={submit}>
         <h2 id="write-h">Write the next verse</h2>
         <p className="ref">It will become {nextReference || "the next verse"}, and keep that reference permanently.</p>
+        {!mine && <p className="prompt-line">Stuck? Today&apos;s prompt: <em>{promptFor()}</em></p>}
         <label htmlFor="verse-text" style={{ position: "absolute", left: -9999 }}>Your verse</label>
-        <textarea id="verse-text" value={text} onChange={(e) => setText(e.target.value)} maxLength={maxLength + 50}
+        <PencilTextarea id="verse-text" value={text} onChange={(e) => setText(e.target.value)} maxLength={maxLength + 50}
           placeholder="And it came to pass that..." autoFocus />
         <div className="row">
           <span aria-live="polite">{cooling ? `You can write your next verse in ${remainingLabel}.` : "One verse every 10 minutes."}</span>
@@ -88,9 +92,12 @@ export function WriteDialog({ open, onClose, maxLength, nextReference, onPublish
         </div>
         <p className="msg" data-kind={msg?.kind} role="status">{msg?.text ?? ""}</p>
         {mine && (
-          <div>
-            <p style={{ textAlign: "center" }}>You are now part of the book. <a href={mine.path}>See your verse</a></p>
-            <VerseActions path={mine.path} reference={mine.reference} own />
+          <div className="claim">
+            <p className="claim-no">Verse #{mine.seq.toLocaleString("en-US")} <span>of {target.toLocaleString("en-US")}</span></p>
+            {mine.seq <= 100 && <p className="seal">Founding Verse</p>}
+            <p><a href={mine.path}>See it in the book</a></p>
+            <VerseActions path={mine.path} reference={mine.reference} own imageId={mine.id}
+              shareText={`I wrote verse #${mine.seq} of ${target.toLocaleString("en-US")} in The Internet Bible. Bet you can't write a better one.`} />
           </div>
         )}
         <div className="actions">
