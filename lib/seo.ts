@@ -87,7 +87,7 @@ export type SitemapInput = {
   chapters: { slug: string; chapter: number; verses: number }[];
   verses: { slug: string; chapter: number; verse: number; body: string; published_at?: string | null }[];
 };
-export const STATIC_PUBLIC_PATHS = ["/", "/books", "/about", "/privacy", "/progress", "/collections", "/donate", "/editions"];
+export const STATIC_PUBLIC_PATHS = ["/", "/read", "/today", "/scroll", "/books", "/about", "/privacy", "/progress", "/collections", "/donate", "/editions"];
 
 export function buildSitemapEntries(input: SitemapInput, base: string): SitemapEntry[] {
   const out: SitemapEntry[] = STATIC_PUBLIC_PATHS.map((p) => ({

@@ -26,7 +26,7 @@ export default async function Progress() {
         <h2>What happens at the finish line</h2>
         <p>When the target is reached, new verses stop for this edition. Moderators settle every open challenge and appeal, then the accepted text is frozen exactly as it stands, with a content fingerprint so anyone can check it was not altered. A print-ready manuscript is generated, a physical copy is produced, and the frozen edition stays online forever. A later edition can then continue the book without touching this one.</p>
         <p>Nothing has been printed yet. This page reports real counts from the database.</p>
-        <p style={{ textAlign: "center" }}><a href="/">Write the next verse</a> · <a href="/editions">Editions</a></p>
+        <p style={{ textAlign: "center" }}><a href="/read?end">Write the next verse</a> · <a href="/editions">Editions</a></p>
       </main>
     </>
   );

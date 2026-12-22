@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
+import { VerseActions } from "@/components/VerseActions";
 import { Crumbs } from "@/components/Crumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { getBook, getVerseWithNeighbors } from "@/lib/content";
@@ -46,8 +47,9 @@ export default async function VersePage({ params }: P) {
         <blockquote className="contested">{verse.body}</blockquote>
         <p className="lede">A verse written by the internet. A community-created parody, not an authentic religious text.</p>
         <p style={{ textAlign: "center" }}>
-          <a href={`/?v=${book.slug}-${ch}-${v}`}>Read it in the book</a> · <a href={`/${book.slug}/${ch}`}>Whole chapter</a>
+          <a href={`/read?v=${book.slug}-${ch}-${v}`}>Read it in the book</a> · <a href={`/${book.slug}/${ch}`}>Whole chapter</a>
         </p>
+        <VerseActions path={path} reference={ref} body={verse.body} embedId={verse.id} />
         <section aria-label="Save as an image" style={{ margin: "22px 0 4px" }}>
           <p className="lede" style={{ margin: "0 0 8px" }}>Save this verse as an image</p>
           {STYLES.map((st) => (

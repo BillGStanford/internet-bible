@@ -40,7 +40,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         <ul className="results">
           {rows.map((r) => (
             <li key={r.id}>
-              <div className="r"><a href={`/?v=${r.reference.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "")}`}>{r.reference}</a></div>
+              <div className="r"><a href={`/read?v=${r.reference.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "")}`}>{r.reference}</a></div>
               <div>{r.body}</div>
             </li>
           ))}

@@ -11,6 +11,7 @@ const MSG: Record<string, string> = {
   rate_limited: "You're voting very fast. Slow down a little.",
   invalid_token: "We couldn't recognise your browser session. Refresh and try again.",
   bad_request: "That vote wasn't understood.",
+  too_new: "Thanks for caring. To stop vote flooding, a new browser can vote on removals after an hour.",
 };
 
 /** Records a vote, then returns the next contested verse this reader has not voted on. */

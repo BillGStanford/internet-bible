@@ -22,11 +22,16 @@ This is a **community-created parody**, not an authentic religious text.
 - **Funding**: donation link (`DONATE_URL`), consent-gated AdSense slot outside the text, off by default.
 - Pages: about, privacy, progress, collections, editions, donate.
 
+## Flood protection, discovery and sharing
+- **Surge hold** (`0014`): after `surge_newcomer_limit` (30) first-time verses from new browsers in `surge_window_minutes` (10), further first verses are held for a moderator. The held queue is capped at `surge_queue_max` (200). Nothing uses IP addresses or fingerprints. It slows scripts but does not prove anyone is human.
+- **Vote age**: a browser must be `vote_min_age_minutes` (60) old to vote on removing a verse.
+- **Pages**: `/` home, `/read` book (old `/?v=` links redirect), `/scroll` continuous and distraction-free, `/today`, `/random`, `/saved` (browser-local), `/embed/<id>`.
+
 ## Setup (step by step)
 
-### 1. Extract and install
+### 1. Clone and install
 ```bash
-unzip internet-bible-final.zip && cd internet-bible
+git clone https://github.com/BillGStanford/internet-bible && cd internet-bible
 npm install            # creates package-lock.json (commit it). Node 22.6+ required.
 ```
 
@@ -49,7 +54,7 @@ npx supabase db push
 Then run `supabase/seed.sql` in the dashboard SQL editor.
 
 Dashboard only: in **SQL Editor** run these files **one at a time, in order, each as its own run** (`0004` adds an enum value and must commit before `0005`):
-`0001_core_schema.sql`, `0002_functions.sql`, `0003_rls_and_realtime.sql`, `0004_verse_rejected_status.sql`, `0005_voting_moderation.sql`, `0006_editions_featured_retention.sql`, `0007_api_grants.sql`, `0008_public_read_functions.sql`, `0009_read_spread_fallback.sql`, `0010_final_grants.sql`, `0011_read_book_text.sql`, `0012_verse_votes_and_gifs.sql`, `0013_import_verses.sql`, then `0010_final_grants.sql` once more (always last), then `supabase/seed.sql`.
+`0001_core_schema.sql`, `0002_functions.sql`, `0003_rls_and_realtime.sql`, `0004_verse_rejected_status.sql`, `0005_voting_moderation.sql`, `0006_editions_featured_retention.sql`, `0007_api_grants.sql`, `0008_public_read_functions.sql`, `0009_read_spread_fallback.sql`, `0010_final_grants.sql`, `0011_read_book_text.sql`, `0012_verse_votes_and_gifs.sql`, `0013_import_verses.sql`, `0014_anti_flood.sql`, `0015_daily_and_random.sql`, then `0010_final_grants.sql` once more (always last), then `supabase/seed.sql`.
 
 The seed adds the 15-verse demo chapter (flagged `is_demo`) and two example filter rules. **Before launch, remove demo content** (see `docs/PRODUCTION_CHECKLIST.md`).
 

@@ -4,6 +4,7 @@ import type { BookEntry, BookVerse, Progress, VerseStats } from "@/lib/book";
 import { clampPage, navBounds, navTarget, spreadLeft } from "@/lib/nav";
 import { EST, estimateHeight, lastContentPage, paginate } from "@/lib/paginate";
 import { browserClient } from "@/lib/supabase-browser";
+import { savePosition } from "@/lib/bookmarks";
 import { AdSlot } from "./AdSlot";
 import { BookPage } from "./BookPage";
 import { ChallengeDialog } from "./ChallengeDialog";
@@ -254,8 +255,9 @@ export function BookReader({ initialVerses, initialProgress, initialAnchor, book
     const next: Anchor = followsEnd || !first ? "tail" : first.seq;
     setAnchor(next);
     setTurn(dir); setTimeout(() => setTurn(null), 450);
-    const url = next === "tail" || !first ? "/?end" : `/?v=${first.book.slug}-${first.chapter_no}-${first.verse_no}`;
+    const url = next === "tail" || !first ? "/read?end" : `/read?v=${first.book.slug}-${first.chapter_no}-${first.verse_no}`;
     window.history.pushState({}, "", url);
+    savePosition(url);
   }, [isMobile, pagesV, total]);
 
   const goNext = useCallback(() => goTo(navTarget(page, "next", isMobile), "fwd"), [goTo, page, isMobile]);
@@ -286,12 +288,12 @@ export function BookReader({ initialVerses, initialProgress, initialAnchor, book
   const goToTail = useCallback(() => {
     setAnchor("tail");
     setTurn("fwd"); setTimeout(() => setTurn(null), 450);
-    window.history.pushState({}, "", "/?end");
+    window.history.pushState({}, "", "/read?end");
   }, []);
 
   function onPublished(_v: Published | null) {
     setAnchor("landing");
-    window.history.replaceState({}, "", "/");
+    window.history.replaceState({}, "", "/read");
     void refresh();
   }
 
@@ -300,7 +302,7 @@ export function BookReader({ initialVerses, initialProgress, initialAnchor, book
   const lastSeqShown = [...rightVerses, ...leftVerses].at(-1)?.seq ?? 0;
   const editionState = progress.edition_status === "frozen" ? "frozen" : progress.published >= progress.target_verses ? "full" : "open";
   const firstOfLeft = pagesV[left - 1]?.[0];
-  const shareUrl = typeof anchor !== "number" || !firstOfLeft ? siteUrl : `${siteUrl}/?v=${firstOfLeft.book.slug}-${firstOfLeft.chapter_no}-${firstOfLeft.verse_no}`;
+  const shareUrl = typeof anchor !== "number" || !firstOfLeft ? siteUrl : `${siteUrl}/read?v=${firstOfLeft.book.slug}-${firstOfLeft.chapter_no}-${firstOfLeft.verse_no}`;
 
   const visibleTail = isMobile ? page === total : left === total || left + 1 === total;
   const showJump = !visibleTail;

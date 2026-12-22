@@ -21,10 +21,10 @@ const submit = (t, body) => rpc("submit_verse", { p_token_hash: t, p_body: body,
 let failures = 0;
 const check = (name, cond, detail = "") => { console.log(`${cond ? "PASS" : "FAIL"}  ${name}${cond ? "" : `  ${detail}`}`); if (!cond) failures++; };
 
-const KEYS = ["vote_min_votes", "vote_min_hours", "vote_threshold_pct", "auto_contest_reports"];
+const KEYS = ["vote_min_votes", "vote_min_hours", "vote_threshold_pct", "auto_contest_reports", "vote_min_age_minutes", "surge_newcomer_limit"];
 const { data: saved } = await sb.from("site_settings").select("key, value").in("key", KEYS);
 const setting = (k, v) => sb.from("site_settings").upsert({ key: k, value: v });
-await setting("vote_min_votes", 5); await setting("vote_min_hours", 0); await setting("vote_threshold_pct", 60); await setting("auto_contest_reports", 3);
+await setting("vote_min_votes", 5); await setting("vote_min_hours", 0); await setting("vote_threshold_pct", 60); await setting("auto_contest_reports", 3); await setting("vote_min_age_minutes", 0); await setting("surge_newcomer_limit", 100000);
 
 try {
   const publish = async (text) => { const r = await submit(tok(), text); if (!r.ok) throw new Error(JSON.stringify(r)); return r.verse; };
