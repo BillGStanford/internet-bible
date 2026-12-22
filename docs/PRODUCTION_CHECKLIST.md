@@ -5,7 +5,7 @@ Tick each item on your own deployment. Items marked (you) need your credentials 
 ## Before launch
 - [ ] `npm run typecheck && npm run lint && npm run build` pass on your machine
 - [ ] `npm test` and `npm run test:pdf` pass
-- [ ] All ten migrations applied to the production project, in order (you)
+- [ ] All migrations (0001 to 0015, then 0010 again) applied to the production project, in order (you)
 - [ ] Integration tests passed on a LOCAL or scratch database: `test:concurrency`, `test:voting`, `test:edition`
 - [ ] Demo content removed. While no real verses exist: `delete from public.verses where is_demo; update public.sequence_state set last_seq = 0;` (or keep the demo chapter deliberately)
 - [ ] Example filter rules reviewed or replaced in `/moderation?tab=filters`

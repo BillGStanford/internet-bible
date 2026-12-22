@@ -11,8 +11,12 @@ export function SiteHeader({ live }: { live?: boolean | null }) {
             <i aria-hidden="true" />{live ? "Live" : "Offline"}
           </span>
         )}
+        <a href="/read">Read</a>
+        <a href="/today">Today</a>
+        <a href="/random" rel="nofollow">Random</a>
+        <a href="/saved">Saved</a>
         <a href="/search">Search</a>
-        <a href="/#contents">Contents</a>
+        <a href="/read#contents">Contents</a>
         <a href="/contended">Contended Verses</a>
         <a href="/donate">Donate</a>
       </nav>

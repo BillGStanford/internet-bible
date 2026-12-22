@@ -28,7 +28,7 @@ export function Rail({ books, currentBookSlug, progress, shareUrl }: Props) {
         <ul>
           {books.map((b) => (
             <li key={b.slug} aria-current={b.slug === currentBookSlug ? "true" : undefined}>
-              {b.has_content ? <a href={`/?book=${b.slug}`}>{b.title}</a> : <span title="No verses yet">{b.title}</span>}
+              {b.has_content ? <a href={`/read?book=${b.slug}`}>{b.title}</a> : <span title="No verses yet">{b.title}</span>}
             </li>
           ))}
         </ul>

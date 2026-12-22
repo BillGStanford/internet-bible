@@ -19,7 +19,7 @@ export function isAllowedGifUrl(raw: unknown): raw is string {
 const num = (v: unknown, fallback: number) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.round(n) : fallback; };
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max) : "");
 
-type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+type Json = Record<string, any>;
 
 function giphyOne(d: Json): Gif | null {
   const img = d?.images ?? {};

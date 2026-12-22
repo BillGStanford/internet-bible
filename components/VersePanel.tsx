@@ -3,6 +3,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { compactCount } from "@/lib/gifs";
 import { DEFAULT_FORMAT, DEFAULT_STYLE, FORMATS, STYLES, isFormat, isStyle, type CardFormat, type CardStyle } from "@/lib/card";
 
+import { VerseActions } from "./VerseActions";
+import { refToSlugPath } from "@/lib/bookmarks";
+
 const PREFS_KEY = "ib_card_prefs";
 
 type Reaction = { id: string; gif_url: string; preview_url: string; width: number | null; height: number | null; title: string | null; mine: boolean };
@@ -172,6 +175,7 @@ export function VersePanel({ verse, startView, gifsEnabled, providerName, onClos
                 ))}
               </div>
             </div>
+            {verse && <VerseActions path={refToSlugPath(verse.reference)} reference={verse.reference} body={verse.body} />}
             <p className="msg" role="status">{msg ?? ""}</p>
             <div className="actions">
               <button type="button" className="btn primary" onClick={saveImage} disabled={imgBusy || !verse}>{imgBusy ? "Preparing…" : "Save as image"}</button>

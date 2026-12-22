@@ -66,7 +66,7 @@ async function Queue({ back }: { back: string }) {
   ]);
   const counts: Record<string, { keep: number; remove: number }> = {};
   if (chs?.length) {
-    const { data: votes } = await sb.from("votes").select("challenge_id, choice").in("challenge_id", chs.map((c: { id: string }) => c.id));
+    const { data: votes } = await sb.from("votes").select("challenge_id, choice").in("challenge_id", (chs as unknown as { id: string }[]).map((c) => c.id));
     for (const v of (votes ?? []) as { challenge_id: string; choice: "keep" | "remove" }[]) {
       (counts[v.challenge_id] ??= { keep: 0, remove: 0 })[v.choice]++;
     }

@@ -19,7 +19,7 @@ export default async function Collections() {
         <Crumbs items={[{ name: "The Internet Bible", href: "/" }, { name: "Collections" }]} />
         <h1>Favourite verses</h1>
         <p className="lede">Hand-picked by the moderators. Newest picks first.</p>
-        {rows.length === 0 && <p className="lede">Nothing has been picked yet. <a href="/">Write something worth picking.</a></p>}
+        {rows.length === 0 && <p className="lede">Nothing has been picked yet. <a href="/read?end">Write something worth picking.</a></p>}
         <ul className="results">
           {rows.map((v) => (
             <li key={v.id}>

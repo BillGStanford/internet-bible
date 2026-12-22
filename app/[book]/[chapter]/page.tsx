@@ -41,7 +41,7 @@ export default async function ChapterPage({ params }: P) {
       <main className="sheet">
         <Crumbs items={[{ name: "The Internet Bible", href: "/" }, { name: book.title, href: `/${slug}` }, { name: `Chapter ${ch}` }]} />
         <h1>{book.title} {ch}</h1>
-        <p className="lede">{verses.length} verse{verses.length === 1 ? "" : "s"} · <a href={`/?v=${slug}-${ch}-${verses[0].verse_no}`}>read it in the book</a></p>
+        <p className="lede">{verses.length} verse{verses.length === 1 ? "" : "s"} · <a href={`/read?v=${slug}-${ch}-${verses[0].verse_no}`}>read it in the book</a></p>
         <ol className="verselist">
           {verses.map((v) => (
             <li key={v.id} value={v.verse_no}><a className="vn-link" href={`/${slug}/${ch}/${v.verse_no}`} aria-label={`${book.title} ${ch}:${v.verse_no}`}>{v.verse_no}</a> <span>{v.body}</span></li>

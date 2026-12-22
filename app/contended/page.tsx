@@ -28,7 +28,7 @@ export default async function Contended() {
       <SiteHeader />
       <main className="sheet">
         <h1>Contended Verses</h1>
-        <p className="lede">Readers challenged these verses. You decide whether each stays in the book. One vote per verse, and votes can't be changed.</p>
+        <p className="lede">Readers challenged these verses. You decide whether each stays in the book. One vote per verse, and votes can&apos;t be changed.</p>
         <Voter initial={initial} />
         {((decided ?? []) as Decided[]).length > 0 && (
           <section style={{ marginTop: 36 }}>

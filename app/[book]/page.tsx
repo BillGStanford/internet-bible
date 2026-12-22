@@ -36,7 +36,7 @@ export default async function BookPage({ params }: P) {
         <Crumbs items={[{ name: "The Internet Bible", href: "/" }, { name: "Books", href: "/books" }, { name: book.title }]} />
         <h1>{book.title}</h1>
         {book.subtitle && <p className="lede">{book.subtitle}</p>}
-        {outline.length === 0 ? <p className="lede">No verses yet. <a href="/">Write the first one.</a></p> : (
+        {outline.length === 0 ? <p className="lede">No verses yet. <a href="/read?end">Write the first one.</a></p> : (
           <ul className="results">
             {outline.map((c) => (
               <li key={c.chapter}><a href={`/${book.slug}/${c.chapter}`}>{book.title} {c.chapter}</a><div className="r">{c.verses} verse{c.verses === 1 ? "" : "s"}</div></li>
