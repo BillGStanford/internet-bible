@@ -1,0 +1,46 @@
+{
+  "name": "internet-bible",
+  "version": "1.1.0",
+  "private": true,
+  "description": "The Internet Bible: a satirical, community-written book. Something we all build together.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test \"tests/*.test.ts\"",
+    "test:concurrency": "node scripts/concurrency-test.mjs",
+    "test:voting": "node scripts/voting-test.mjs",
+    "create-admin": "node scripts/create-admin.mjs",
+    "test:edition": "node scripts/edition-test.mjs",
+    "test:pdf": "python3 -m unittest tests/test_build_pdf.py",
+    "test:all": "npm test && npm run test:pdf && npm run test:layout && npm run test:cards",
+    "export:edition": "node scripts/export-edition.mjs",
+    "build:pdf": "python3 scripts/build-pdf.py",
+    "test:layout": "python3 tests/browser/layout_test.py",
+    "test:cards": "python3 tests/browser/card_test.py"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^15.5.0",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.6.0"
+  }
+}

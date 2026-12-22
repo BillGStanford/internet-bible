@@ -1,0 +1,471 @@
+{
+ "edition": {
+  "number": 1,
+  "name": "First Edition",
+  "frozen_at": "2026-12-01T00:00:00Z",
+  "content_hash": "875d2ef17635fd13c48eba031eac96c6d8e03385f3047a511ddcdad7bfe899ac",
+  "verse_count": 51,
+  "chapter_count": 3
+ },
+ "verses": [
+  {
+   "seq": 1,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 1,
+   "body": "In the beginning, there was nothing, and then someone asked if the Wi-Fi password was available."
+  },
+  {
+   "seq": 2,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 2,
+   "body": "And the people saw that the Wi-Fi was free, and they did not question who paid the bill."
+  },
+  {
+   "seq": 3,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 3,
+   "body": "Then came the advertisements, and lo, they were everywhere."
+  },
+  {
+   "seq": 4,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 4,
+   "body": "And the people said, “This must be a sign,” and they scrolled for hours."
+  },
+  {
+   "seq": 5,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 5,
+   "body": "And God said, “Let there be memes,” and there were memes."
+  },
+  {
+   "seq": 6,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 6,
+   "body": "And it was good."
+  },
+  {
+   "seq": 7,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 7,
+   "body": "Then came the overthinkers, and they made everything complicated."
+  },
+  {
+   "seq": 8,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 8,
+   "body": "And the people divided into two groups: those who use dark mode and those who do not."
+  },
+  {
+   "seq": 9,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 9,
+   "body": "And God saw that it was not balanced, so He created the group chats."
+  },
+  {
+   "seq": 10,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 10,
+   "body": "And the group chats were a source of both great wisdom and great chaos."
+  },
+  {
+   "seq": 11,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 11,
+   "body": "And the people said, “Let us make a plan,” but it was never followed."
+  },
+  {
+   "seq": 12,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 12,
+   "body": "And someone always said, “Just one more episode,” and it became three."
+  },
+  {
+   "seq": 13,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 13,
+   "body": "And the earth was filled with notifications, and the people were happy."
+  },
+  {
+   "seq": 14,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 14,
+   "body": "And God said, “It is good,” but also, “Go outside sometimes.”"
+  },
+  {
+   "seq": 15,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 15,
+   "body": "And the people laughed, for they had no idea what outside was."
+  },
+  {
+   "seq": 16,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 16,
+   "body": "And on day 1 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 17,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 17,
+   "body": "And on day 2 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 18,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 18,
+   "body": "And on day 3 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 19,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 19,
+   "body": "And on day 4 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 20,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 1,
+   "verse": 20,
+   "body": "And on day 5 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 21,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 1,
+   "body": "And on day 6 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 22,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 2,
+   "body": "And on day 7 the people reheated the same coffee and called it a tradition, and it was noted in the group chat with great solemnity and many thumbs. 😀"
+  },
+  {
+   "seq": 23,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 3,
+   "body": "And on day 8 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 24,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 4,
+   "body": "And on day 9 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 25,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 5,
+   "body": "And on day 10 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 26,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 6,
+   "body": "And on day 11 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 27,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 7,
+   "body": "And on day 12 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 28,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 8,
+   "body": "And on day 13 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 29,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 9,
+   "body": "And on day 14 the people reheated the same coffee and called it a tradition, and it was noted in the group chat with great solemnity and many thumbs. 😀"
+  },
+  {
+   "seq": 30,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 10,
+   "body": "And on day 15 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 31,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 11,
+   "body": "And on day 16 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 32,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 12,
+   "body": "And on day 17 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 33,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 13,
+   "body": "And on day 18 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 34,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 14,
+   "body": "And on day 19 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 35,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 15,
+   "body": "And on day 20 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 36,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 16,
+   "body": "And on day 21 the people reheated the same coffee and called it a tradition, and it was noted in the group chat with great solemnity and many thumbs. 😀"
+  },
+  {
+   "seq": 37,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 17,
+   "body": "And on day 22 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 38,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 18,
+   "body": "And on day 23 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 39,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 19,
+   "body": "And on day 24 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 40,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 2,
+   "verse": 20,
+   "body": "And on day 25 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 41,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 3,
+   "verse": 1,
+   "body": "And on day 26 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 42,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 3,
+   "verse": 2,
+   "body": "And on day 27 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 43,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 3,
+   "verse": 3,
+   "body": "And on day 28 the people reheated the same coffee and called it a tradition, and it was noted in the group chat with great solemnity and many thumbs. 😀"
+  },
+  {
+   "seq": 44,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 3,
+   "verse": 4,
+   "body": "And on day 29 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 45,
+   "book_slug": "genesis",
+   "book_title": "Genesis",
+   "book_subtitle": "The Beginning of Everything",
+   "chapter": 3,
+   "verse": 5,
+   "body": "And on day 30 the people reheated the same coffee and called it a tradition."
+  },
+  {
+   "seq": 46,
+   "book_slug": "exodus",
+   "book_title": "Exodus",
+   "book_subtitle": null,
+   "chapter": 1,
+   "verse": 1,
+   "body": "And the people left the group chat, and there was great silence, for 1 minute(s)."
+  },
+  {
+   "seq": 47,
+   "book_slug": "exodus",
+   "book_title": "Exodus",
+   "book_subtitle": null,
+   "chapter": 1,
+   "verse": 2,
+   "body": "And the people left the group chat, and there was great silence, for 2 minute(s)."
+  },
+  {
+   "seq": 48,
+   "book_slug": "exodus",
+   "book_title": "Exodus",
+   "book_subtitle": null,
+   "chapter": 1,
+   "verse": 3,
+   "body": "And the people left the group chat, and there was great silence, for 3 minute(s)."
+  },
+  {
+   "seq": 49,
+   "book_slug": "exodus",
+   "book_title": "Exodus",
+   "book_subtitle": null,
+   "chapter": 1,
+   "verse": 4,
+   "body": "And the people left the group chat, and there was great silence, for 4 minute(s)."
+  },
+  {
+   "seq": 50,
+   "book_slug": "exodus",
+   "book_title": "Exodus",
+   "book_subtitle": null,
+   "chapter": 1,
+   "verse": 5,
+   "body": "And the people left the group chat, and there was great silence, for 5 minute(s)."
+  },
+  {
+   "seq": 51,
+   "book_slug": "exodus",
+   "book_title": "Exodus",
+   "book_subtitle": null,
+   "chapter": 1,
+   "verse": 6,
+   "body": "And the people left the group chat, and there was great silence, for 6 minute(s)."
+  }
+ ]
+}
