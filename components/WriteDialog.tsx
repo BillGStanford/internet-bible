@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { PencilTextarea } from "./PencilTextarea";
 import { VerseActions } from "./VerseActions";
 
 export type Published = { reference: string; page_no: number };
@@ -80,7 +81,7 @@ export function WriteDialog({ open, onClose, maxLength, nextReference, onPublish
         <h2 id="write-h">Write the next verse</h2>
         <p className="ref">It will become {nextReference || "the next verse"}, and keep that reference permanently.</p>
         <label htmlFor="verse-text" style={{ position: "absolute", left: -9999 }}>Your verse</label>
-        <textarea id="verse-text" value={text} onChange={(e) => setText(e.target.value)} maxLength={maxLength + 50}
+        <PencilTextarea id="verse-text" value={text} onChange={(e) => setText(e.target.value)} maxLength={maxLength + 50}
           placeholder="And it came to pass that..." autoFocus />
         <div className="row">
           <span aria-live="polite">{cooling ? `You can write your next verse in ${remainingLabel}.` : "One verse every 10 minutes."}</span>
